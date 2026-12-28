@@ -1,24 +1,9 @@
 import type { Metadata } from 'next';
-import { Manrope, Noto_Sans_Thai } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/layout/Providers';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CompareBar } from '@/components/layout/CompareBar';
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-manrope',
-  display: 'swap',
-});
-
-const notoSansThai = Noto_Sans_Thai({
-  subsets: ['thai'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-noto-thai',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'NakhonFit — Discover & Compare Gyms in Nakhon Pathom',
@@ -32,11 +17,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${notoSansThai.variable}`}
-    >
+    <html lang="en" data-scroll-behavior="smooth">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Noto+Sans+Thai:wght@400..700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="flex min-h-screen flex-col bg-[#F9FAFB] text-[#0A0A0A] antialiased">
         <Providers>
           <Navbar />
