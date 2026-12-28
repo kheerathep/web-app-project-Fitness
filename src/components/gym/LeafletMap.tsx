@@ -256,7 +256,7 @@ export default function LeafletMap({
   return (
     <div
       ref={containerRef}
-      className={`relative isolate z-0 ${heightClassName} overflow-hidden rounded-none bg-neutral-100`}
+      className={`nf-clean-map relative isolate z-0 ${heightClassName} overflow-hidden rounded-none bg-neutral-100`}
       aria-label="Nakhon Pathom gyms map"
     />
   );

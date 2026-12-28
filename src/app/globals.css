@@ -53,6 +53,58 @@ body {
   border: 0;
 }
 
+/* Minimalist editorial tone for OpenStreetMap tiles (never filters pins or popups) */
+.nf-clean-map .leaflet-tile-pane {
+  filter: saturate(0.38) contrast(0.96) brightness(1.04);
+}
+
+.nf-clean-map .leaflet-control-zoom {
+  border: 1px solid #e5e7eb !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.08) !important;
+}
+
+.nf-clean-map .leaflet-control-zoom a {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  background-color: #ffffff;
+  color: #0a0a0a;
+  font-weight: 700;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nf-clean-map .leaflet-control-zoom a:last-child {
+  border-bottom: 0;
+}
+
+.nf-clean-map .leaflet-control-zoom a:hover {
+  background-color: #f9fafb;
+  color: #dc2626;
+}
+
+.nf-clean-map .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 28px rgba(10, 10, 10, 0.14);
+  overflow: hidden;
+}
+
+.nf-clean-map .leaflet-popup-tip {
+  box-shadow: 0 6px 14px rgba(10, 10, 10, 0.1);
+}
+
+.nf-clean-map .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(4px);
+  font-size: 10px;
+  color: #6b7280;
+  padding: 2px 6px;
+  border-top-left-radius: 6px;
+}
+
 /* Print helpers for QR trial booking tickets */
 @media print {
   header,
