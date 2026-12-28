@@ -1,0 +1,27 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build outputs
+/.next/
+/out/
+/build
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# User uploads (keep directory placeholder)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Testing & coverage
+/coverage
+
+# Misc
+*.log
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

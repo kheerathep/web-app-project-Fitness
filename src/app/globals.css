@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme inline {
+  --font-sans: var(--font-manrope), var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-brand-red: #dc2626;
+  --color-brand-red-dark: #b91c1c;
+  --color-brand-black: #0a0a0a;
+  --color-brand-offwhite: #f9fafb;
+}
+
+:root {
+  --font-manrope: "Manrope", sans-serif;
+  --font-noto-thai: "Noto Sans Thai", sans-serif;
+  --nf-crimson: #dc2626;
+  --nf-crimson-dark: #b91c1c;
+  --nf-black: #0a0a0a;
+  --nf-offwhite: #f9fafb;
+  --nf-border: #e5e7eb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--nf-offwhite);
+  color: var(--nf-black);
+  font-family: var(--font-manrope), var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Leaflet overrides so popups & z-index play nicely with sticky navbar & modals */
+.leaflet-container {
+  font-family: var(--font-manrope), var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-pane {
+  z-index: 1;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 2;
+}
+
+.nf-map-pin {
+  background: transparent;
+  border: 0;
+}
+
+/* Print helpers for QR trial booking tickets */
+@media print {
+  header,
+  footer,
+  .no-print,
+  [data-compare-bar] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-ticket {
+    box-shadow: none !important;
+    border: 1.5px solid #0a0a0a !important;
+    break-inside: avoid;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+}
