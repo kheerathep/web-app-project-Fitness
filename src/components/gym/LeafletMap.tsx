@@ -66,16 +66,17 @@ export default function LeafletMap({
       zoomControl: true,
     });
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: 'abcd',
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
 
     markersLayerRef.current = L.layerGroup().addTo(map);
     locationLayerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
+
+    const markersMap = markersByIdRef.current;
 
     // Ensure proper size calculation inside split-pane / dynamic layouts
     const resizeTimer = setTimeout(() => {
@@ -88,7 +89,7 @@ export default function LeafletMap({
       mapRef.current = null;
       markersLayerRef.current = null;
       locationLayerRef.current = null;
-      markersByIdRef.current.clear();
+      markersMap.clear();
       hasFitOnceRef.current = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -255,7 +256,7 @@ export default function LeafletMap({
   return (
     <div
       ref={containerRef}
-      className={`${heightClassName} overflow-hidden rounded-none bg-neutral-100`}
+      className={`relative isolate z-0 ${heightClassName} overflow-hidden rounded-none bg-neutral-100`}
       aria-label="Nakhon Pathom gyms map"
     />
   );
