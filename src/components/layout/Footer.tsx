@@ -33,13 +33,13 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/explore" className="hover:text-white transition-colors">
-                  {t.nav.explore}
+                <Link href="/" className="hover:text-white transition-colors">
+                  {t.nav.home}
                 </Link>
               </li>
               <li>
                 <Link href="/map" className="hover:text-white transition-colors">
-                  {t.nav.map}
+                  {t.nav.explore}
                 </Link>
               </li>
               <li>
