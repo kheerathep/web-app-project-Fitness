@@ -310,7 +310,7 @@ export function AdminDashboard() {
   }
 
   const topGymsChart = (analytics?.topGyms || []).slice(0, 6).map((g) => ({
-    label: pickLocalized(g.name).slice(0, 18),
+    label: pickLocalized(g.name).slice(0, 22),
     bookings: g.bookingsCount,
     rating: g.ratingAvg,
   }));
@@ -523,6 +523,7 @@ export function AdminDashboard() {
                     strokeWidth={2.5}
                     fillOpacity={1}
                     fill="url(#nfRedGrad)"
+                    isAnimationActive={false}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -550,7 +551,7 @@ export function AdminDashboard() {
                       fontSize: 12,
                     }}
                   />
-                  <Bar dataKey="count" radius={[8, 8, 0, 0]}>
+                  <Bar dataKey="count" radius={[8, 8, 0, 0]} isAnimationActive={false}>
                     {(analytics?.bookingsByStatus || []).map((entry) => (
                       <Cell
                         key={entry.status}
@@ -580,7 +581,7 @@ export function AdminDashboard() {
                   <YAxis
                     type="category"
                     dataKey="label"
-                    width={120}
+                    width={150}
                     tick={{ fontSize: 11, fill: '#262626' }}
                   />
                   <Tooltip
@@ -590,7 +591,7 @@ export function AdminDashboard() {
                       fontSize: 12,
                     }}
                   />
-                  <Bar dataKey="bookings" fill="#0a0a0a" radius={[0, 8, 8, 0]} />
+                  <Bar dataKey="bookings" fill="#0a0a0a" radius={[0, 8, 8, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -605,11 +606,12 @@ export function AdminDashboard() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={analytics?.gymsByDistrict || []}
-                  margin={{ top: 8, right: 12, left: -20, bottom: 16 }}
+                  margin={{ top: 8, right: 16, left: 20, bottom: 32 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis
                     dataKey="district"
+                    interval={0}
                     tick={{ fontSize: 10, fill: '#525252' }}
                     angle={-15}
                     textAnchor="end"
@@ -622,7 +624,7 @@ export function AdminDashboard() {
                       fontSize: 12,
                     }}
                   />
-                  <Bar dataKey="gyms" fill="#dc2626" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="gyms" fill="#dc2626" radius={[8, 8, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

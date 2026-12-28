@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
 import {
   AlertCircle,
@@ -13,6 +14,7 @@ import {
   Loader2,
   LogOut,
   MapPin,
+  ShieldAlert,
   ShieldCheck,
   Star,
   Ticket,
@@ -28,7 +30,8 @@ type AccountTab = 'favorites' | 'bookings' | 'profile';
 
 export function AccountHub() {
   const { data: session, status } = useSession();
-  const { t, pickLocalized } = useLanguage();
+  const searchParams = useSearchParams();
+  const { lang, t, pickLocalized } = useLanguage();
 
   const [tab, setTab] = useState<AccountTab>('favorites');
   const [favorites, setFavorites] = useState<GymDTO[]>([]);
@@ -37,6 +40,31 @@ export function AccountHub() {
   const [loadingBookings, setLoadingBookings] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
+  const [dismissedForbidden, setDismissedForbidden] = useState(false);
+
+  const isForbiddenRedirect = searchParams.get('error') === 'forbidden' && !dismissedForbidden;
+
+  const forbiddenCopy =
+    lang === 'th'
+      ? {
+          title: 'คุณไม่มีสิทธิ์เข้าถึงหน้านั้น',
+          body: 'บัญชีปัจจุบันของคุณไม่มีสิทธิ์เปิดหน้าดังกล่าว หากต้องการใช้งานกรุณาเข้าสู่ระบบด้วยบัญชีที่ได้รับสิทธิ์ หรือกลับไปที่พอร์ทัลของคุณ',
+          switchAccount: 'สลับบัญชี',
+          goPartner: 'ไป Partner Portal',
+        }
+      : lang === 'cn'
+        ? {
+            title: '您无权访问该页面',
+            body: '当前账户角色没有权限打开该管理页面。请切换至具有权限的账户，或返回您的管理门户。',
+            switchAccount: '切换账户',
+            goPartner: '前往合作方门户',
+          }
+        : {
+            title: 'Access restricted for your current role',
+            body: 'Your account does not have permission to open that page. Sign in with an authorized account or return to your permitted portal.',
+            switchAccount: 'Switch Account',
+            goPartner: 'Go to Partner Portal',
+          };
 
   const loadFavorites = useCallback(async () => {
     setLoadingFavs(true);
@@ -158,6 +186,49 @@ export function AccountHub() {
 
   return (
     <div className="space-y-8">
+      {/* RBAC Forbidden Redirect Notice */}
+      {isForbiddenRedirect && (
+        <div
+          role="alert"
+          className="flex flex-col justify-between gap-4 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900 sm:flex-row sm:items-center sm:p-5"
+        >
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600">
+              <ShieldAlert className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-sm font-extrabold">{forbiddenCopy.title}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-red-800/90">
+                {forbiddenCopy.body}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+            {role === 'GYM_OWNER' && (
+              <Link
+                href="/partner"
+                className="rounded-full bg-neutral-950 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-neutral-800"
+              >
+                {forbiddenCopy.goPartner}
+              </Link>
+            )}
+            <Link
+              href="/login"
+              className="rounded-full border border-red-300 bg-white px-3.5 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100"
+            >
+              {forbiddenCopy.switchAccount}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setDismissedForbidden(true)}
+              className="rounded-full px-2.5 py-1.5 text-xs font-bold text-red-700 underline hover:text-red-900"
+            >
+              {t.common.close}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Header Banner */}
       <section className="overflow-hidden rounded-3xl border border-neutral-900 bg-neutral-950 p-7 text-white sm:p-9">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">

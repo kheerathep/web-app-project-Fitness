@@ -67,7 +67,11 @@ export function GymCard({
         </Link>
 
         {/* Top-left badges */}
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
+        <div
+          className={`pointer-events-none absolute left-3 top-3 flex gap-1.5 ${
+            isHorizontal ? 'flex-col items-start' : 'flex-wrap items-center'
+          }`}
+        >
           {gym.verified && (
             <span className="inline-flex items-center gap-1 rounded-full bg-neutral-950/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
               <BadgeCheck className="h-3 w-3 text-red-400" />

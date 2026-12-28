@@ -71,11 +71,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/api-docs" className="hover:text-white transition-colors">
-                  {t.nav.apiDocs}
-                </Link>
-              </li>
-              <li>
                 <Link href="/login" className="hover:text-white transition-colors">
                   {t.nav.login}
                 </Link>

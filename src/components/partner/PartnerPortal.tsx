@@ -404,7 +404,7 @@ export function PartnerPortal() {
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                <Bar dataKey="count" radius={[6, 6, 0, 0]} isAnimationActive={false}>
                   {statusChartData.map((entry) => (
                     <Cell
                       key={entry.status}
@@ -446,8 +446,13 @@ export function PartnerPortal() {
         >
           <Ticket className="h-4 w-4" />
           Leads & Check-In Pipeline
-          <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] text-white">
-            {bookings.filter((b) => b.status === 'PENDING' || b.status === 'CONFIRMED').length}
+          <span className="rounded-full bg-red-600 px-2 py-0.5 text-[10px] text-white">
+            {(() => {
+              const activeCount = bookings.filter(
+                (b) => b.status === 'PENDING' || b.status === 'CONFIRMED'
+              ).length;
+              return activeCount > 0 ? `${activeCount} active` : bookings.length;
+            })()}
           </span>
         </button>
       </div>

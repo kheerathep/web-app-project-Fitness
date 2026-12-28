@@ -10,7 +10,6 @@ import {
   Dumbbell,
   LogOut,
   Menu,
-  Scale,
   ShieldCheck,
   Ticket,
   User,
@@ -239,13 +238,6 @@ export function Navbar() {
                 ) : null}
               </Link>
             ))}
-            <Link
-              href="/api-docs"
-              className="flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-neutral-700 hover:bg-neutral-100"
-            >
-              <Scale className="h-4 w-4" />
-              {t.nav.apiDocs}
-            </Link>
           </nav>
 
           <div className="mt-4 border-t border-neutral-200 pt-4">
