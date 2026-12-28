@@ -29,6 +29,48 @@ function shouldUseInMemoryDB(): boolean {
   return false;
 }
 
+function describeMongoUriSafely(rawUri: string) {
+  const trimmed = rawUri.trim();
+  const base = {
+    startsWithSrv: trimmed.startsWith('mongodb+srv://'),
+    startsWithMongo: trimmed.startsWith('mongodb://'),
+    hasOuterQuotes:
+      (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")),
+    hasOuterAngles: trimmed.startsWith('<') && trimmed.endsWith('>'),
+    hasWhitespaceInside: /\s/.test(trimmed),
+    atSignCount: (trimmed.match(/@/g) ?? []).length,
+    parseOk: false,
+  };
+
+  try {
+    const parsed = new URL(trimmed);
+    const rawPassword = parsed.password;
+    let decodedPassword = rawPassword;
+    try {
+      decodedPassword = decodeURIComponent(rawPassword);
+    } catch {
+      // Keep rawPassword if percent-decoding fails
+    }
+
+    return {
+      ...base,
+      parseOk: true,
+      username: parsed.username,
+      host: parsed.host,
+      pathname: parsed.pathname,
+      authSourceParam: parsed.searchParams.get('authSource'),
+      passwordEmpty: rawPassword.length === 0,
+      passwordHasAngleBrackets: decodedPassword.includes('<') || decodedPassword.includes('>'),
+      passwordHasQuotes: decodedPassword.includes('"') || decodedPassword.includes("'"),
+      passwordHasNonAscii: /[^\x00-\x7F]/.test(decodedPassword),
+      passwordLooksPlaceholder: /db_password|password|รหัส/i.test(decodedPassword),
+    };
+  } catch {
+    return base;
+  }
+}
+
 export async function connectDB(): Promise<typeof mongoose> {
   if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
@@ -36,7 +78,8 @@ export async function connectDB(): Promise<typeof mongoose> {
 
   if (!cached.promise) {
     cached.promise = (async () => {
-      let uri = process.env.MONGODB_URI?.trim();
+      const rawUri = process.env.MONGODB_URI ?? '';
+      let uri = rawUri.trim();
       const useMemory = shouldUseInMemoryDB();
 
       if (useMemory || !uri) {
@@ -61,10 +104,23 @@ export async function connectDB(): Promise<typeof mongoose> {
       }
 
       mongoose.set('strictQuery', true);
-      const conn = await mongoose.connect(uri, {
+      const connectOptions: mongoose.ConnectOptions = {
         bufferCommands: false,
         dbName: process.env.MONGODB_DB_NAME || 'nakhonfit',
-      });
+      };
+      if (!useMemory && uri.startsWith('mongodb+srv://') && !/[?&]authSource=/i.test(uri)) {
+        connectOptions.authSource = 'admin';
+      }
+
+      let conn: typeof mongoose;
+      try {
+        conn = await mongoose.connect(uri, connectOptions);
+      } catch (err) {
+        if (!useMemory && uri) {
+          console.error('[MongoDB Connect Diagnostic]', describeMongoUriSafely(rawUri));
+        }
+        throw err;
+      }
 
       if ((useMemory || process.env.AUTO_SEED === 'true') && !cached.seeded) {
         cached.seeded = true;
