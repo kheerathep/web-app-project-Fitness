@@ -32,7 +32,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${notoSansThai.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${manrope.variable} ${notoSansThai.variable}`}
+    >
       <body className="flex min-h-screen flex-col bg-[#F9FAFB] text-[#0A0A0A] antialiased">
         <Providers>
           <Navbar />

@@ -37,8 +37,9 @@ export function QrTicketCard({
   gymLng,
   showTrackLink = true,
 }: QrTicketCardProps) {
-  const { t, pickLocalized } = useLanguage();
+  const { lang, t, pickLocalized } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const dateLocale = lang === 'th' ? 'th-TH' : lang === 'cn' ? 'zh-CN' : 'en-US';
 
   const displayGymName = pickLocalized(gymName ?? booking.gymName) || 'NakhonFit Partner Gym';
   const displayAddress = pickLocalized(gymAddress ?? booking.gymAddress);
@@ -68,7 +69,7 @@ export function QrTicketCard({
   return (
     <div className="print-ticket overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-lg">
       {/* Top ticket header */}
-      <div className="bg-neutral-950 px-6 py-5 text-white">
+      <div className="bg-neutral-950 px-5 py-4 text-white">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-widest text-red-400">
@@ -95,17 +96,17 @@ export function QrTicketCard({
       </div>
 
       {/* Body with QR & metadata */}
-      <div className="grid gap-6 p-6 sm:grid-cols-[auto,1fr] sm:items-center">
+      <div className="grid gap-5 p-5 sm:grid-cols-[auto_1fr] sm:items-center">
         <div className="flex flex-col items-center">
-          <div className="rounded-xl border-2 border-neutral-950 bg-white p-2.5 shadow-sm">
+          <div className="rounded-xl border-2 border-neutral-950 bg-white p-2 shadow-sm">
             {qrDataUrl ? (
               <img
                 src={qrDataUrl}
                 alt={`QR Code for ${booking.bookingCode}`}
-                className="h-40 w-40 object-contain sm:h-44 sm:w-44"
+                className="h-36 w-36 object-contain"
               />
             ) : (
-              <div className="flex h-40 w-40 items-center justify-center bg-neutral-100 text-xs font-semibold text-neutral-500">
+              <div className="flex h-36 w-36 items-center justify-center bg-neutral-100 text-xs font-semibold text-neutral-500">
                 QR unavailable
               </div>
             )}
@@ -166,7 +167,7 @@ export function QrTicketCard({
 
           {booking.checkedInAt && (
             <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800">
-              {t.booking.checkedInAt}: {new Date(booking.checkedInAt).toLocaleString()}
+              {t.booking.checkedInAt}: {new Date(booking.checkedInAt).toLocaleString(dateLocale)}
             </div>
           )}
 

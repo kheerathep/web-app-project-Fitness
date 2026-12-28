@@ -227,7 +227,7 @@ export default function ApiDocsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
       {/* Header */}
       <section className="rounded-3xl border border-neutral-900 bg-neutral-950 p-7 text-white sm:p-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -600,6 +600,6 @@ export default function ApiDocsPage() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

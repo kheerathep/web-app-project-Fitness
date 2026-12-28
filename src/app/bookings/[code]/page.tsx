@@ -48,7 +48,7 @@ export default function BookingPassPage({
         );
         const json = await res.json();
         if (!res.ok || !json?.success || !json.data?.booking) {
-          if (active) setError(json?.error || t.booking.notFound);
+          if (active) setError(res.status === 404 ? t.booking.notFound : json?.error || t.booking.notFound);
           return;
         }
         if (active) setData(json.data);
@@ -84,7 +84,9 @@ export default function BookingPassPage({
           {t.booking.notFound}
         </h1>
         <p className="mt-2 font-mono text-sm font-bold text-neutral-500">{normalizedCode}</p>
-        <p className="mt-2 text-xs text-neutral-500">{error}</p>
+        {error && error !== t.booking.notFound && (
+          <p className="mt-2 text-xs text-neutral-500">{error}</p>
+        )}
         <Link
           href="/bookings/track"
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-bold text-white hover:bg-red-600"

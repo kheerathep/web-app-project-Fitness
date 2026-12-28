@@ -21,9 +21,30 @@ export function CompareBar() {
       data-compare-bar
       className="no-print fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2"
     >
-      <div className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-neutral-950/95 p-3.5 text-white shadow-2xl backdrop-blur sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-red-600/20 px-2.5 py-1 text-xs font-bold text-red-400">
+      <div className="flex items-center justify-between gap-2 rounded-2xl border border-neutral-800 bg-neutral-950/95 p-2.5 text-white shadow-2xl backdrop-blur sm:gap-3 sm:p-3.5">
+        {/* Mobile compact single-row avatars */}
+        <div className="flex min-w-0 items-center gap-2 sm:hidden">
+          <div className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-600/20 px-2 py-1 text-[11px] font-bold text-red-400">
+            <Scale className="h-3.5 w-3.5" />
+            <span>
+              {gyms.length}/{maxItems}
+            </span>
+          </div>
+          <div className="flex -space-x-2">
+            {gyms.map((gym) => (
+              <img
+                key={gym.id}
+                src={gym.thumbnailUrl}
+                alt={pickLocalized(gym.name)}
+                className="h-7 w-7 rounded-full border-2 border-neutral-950 object-cover"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop full chips */}
+        <div className="hidden min-w-0 flex-wrap items-center gap-2 sm:flex">
+          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-red-600/20 px-2.5 py-1 text-xs font-bold text-red-400">
             <Scale className="h-3.5 w-3.5" />
             <span>
               {gyms.length}/{maxItems}
@@ -33,7 +54,7 @@ export function CompareBar() {
           {gyms.map((gym) => (
             <div
               key={gym.id}
-              className="flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-900 pl-1 pr-2 py-1"
+              className="flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-900 py-1 pl-1 pr-2"
             >
               <img
                 src={gym.thumbnailUrl}
@@ -55,17 +76,17 @@ export function CompareBar() {
           ))}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={clear}
-            className="rounded-full px-3 py-1.5 text-xs font-semibold text-neutral-400 hover:text-white"
+            className="rounded-full px-2.5 py-1.5 text-xs font-semibold text-neutral-400 hover:text-white sm:px-3"
           >
             {t.compare.clear}
           </button>
           <Link
             href="/compare"
-            className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-red-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-red-700 sm:px-4"
           >
             {t.compare.compareNow}
             <ArrowRight className="h-3.5 w-3.5" />

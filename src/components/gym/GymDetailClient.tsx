@@ -389,16 +389,16 @@ export function GymDetailClient({ gymId }: GymDetailClientProps) {
               <h2 className="text-xl font-extrabold tracking-tight text-neutral-950">
                 {t.gymDetail.amenities}
               </h2>
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3 sm:gap-3">
                 {gym.amenities.map((amenity) => (
                   <div
                     key={amenity.key}
-                    className="flex items-center gap-3 rounded-xl border border-neutral-100 bg-neutral-50 p-3.5"
+                    className="flex min-w-0 items-center gap-3 rounded-xl border border-neutral-100 bg-neutral-50 p-3 sm:p-3.5"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-red-600 shadow-sm">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-red-600 shadow-sm sm:h-9 sm:w-9">
                       {getAmenityIcon(amenity.key, 'h-4 w-4')}
                     </span>
-                    <span className="text-sm font-bold text-neutral-900">
+                    <span className="min-w-0 text-sm font-bold leading-snug text-neutral-900">
                       {pickLocalized(amenity.name)}
                     </span>
                   </div>

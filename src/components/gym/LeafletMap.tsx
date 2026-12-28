@@ -33,6 +33,40 @@ function escapeHtml(raw: string): string {
     .replace(/'/g, '&#039;');
 }
 
+function buildPricePinIcon(priceText: string, isActive: boolean): L.DivIcon {
+  const bg = isActive ? '#DC2626' : '#0A0A0A';
+  const scale = isActive ? 'scale(1.12)' : 'scale(1)';
+  const border = isActive ? '2px solid #FFFFFF' : '1.5px solid #FFFFFF';
+  const shadow = isActive
+    ? '0 10px 25px rgba(220,38,38,0.45)'
+    : '0 4px 12px rgba(10,10,10,0.28)';
+
+  return L.divIcon({
+    className: 'nf-map-pin',
+    html: `<div style="
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:5px 10px;
+      border-radius:999px;
+      background:${bg};
+      color:#FFFFFF;
+      font-size:12px;
+      font-weight:800;
+      line-height:1;
+      white-space:nowrap;
+      border:${border};
+      box-shadow:${shadow};
+      transform:${scale};
+      transition:transform 140ms ease, background-color 140ms ease;
+      cursor:pointer;
+    ">${escapeHtml(priceText)}</div>`,
+    iconSize: [72, 28],
+    iconAnchor: [36, 14],
+    popupAnchor: [0, -16],
+  });
+}
+
 export default function LeafletMap({
   gyms,
   selectedGymId = null,
@@ -48,7 +82,11 @@ export default function LeafletMap({
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const markersByIdRef = useRef<Map<string, L.Marker>>(new Map());
   const locationLayerRef = useRef<L.LayerGroup | null>(null);
+  const onSelectGymRef = useRef(onSelectGym);
+  onSelectGymRef.current = onSelectGym;
   const hasFitOnceRef = useRef(false);
+  const lastSizeRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
+  const latestBoundsRef = useRef<L.LatLngExpression[]>([]);
 
   // Initialize Leaflet map once
   useEffect(() => {
@@ -78,24 +116,55 @@ export default function LeafletMap({
 
     const markersMap = markersByIdRef.current;
 
-    // Ensure proper size calculation inside split-pane / dynamic layouts
+    // Ensure proper size calculation inside split-pane, dynamic, or toggled mobile layouts
     const resizeTimer = setTimeout(() => {
-      map.invalidateSize();
+      map.invalidateSize({ animate: false });
     }, 150);
+
+    const el = containerRef.current;
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && el
+        ? new ResizeObserver((entries) => {
+            const rect = entries[0]?.contentRect;
+            if (!rect) return;
+            const becameVisible =
+              (lastSizeRef.current.w === 0 || lastSizeRef.current.h === 0) &&
+              rect.width > 0 &&
+              rect.height > 0;
+            lastSizeRef.current = { w: rect.width, h: rect.height };
+            if (rect.width > 0 && rect.height > 0) {
+              map.invalidateSize({ animate: false });
+              if (becameVisible && latestBoundsRef.current.length > 0) {
+                if (singleMode || latestBoundsRef.current.length === 1) {
+                  map.setView(latestBoundsRef.current[0], singleMode ? 15 : 14, { animate: false });
+                } else {
+                  map.fitBounds(L.latLngBounds(latestBoundsRef.current), {
+                    padding: [48, 48],
+                    maxZoom: 14,
+                    animate: false,
+                  });
+                }
+              }
+            }
+          })
+        : null;
+    if (resizeObserver && el) resizeObserver.observe(el);
 
     return () => {
       clearTimeout(resizeTimer);
+      resizeObserver?.disconnect();
       map.remove();
       mapRef.current = null;
       markersLayerRef.current = null;
       locationLayerRef.current = null;
       markersMap.clear();
       hasFitOnceRef.current = false;
+      lastSizeRef.current = { w: 0, h: 0 };
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sync markers whenever gyms / selection / hover / language change
+  // Create markers and bind popups (independent of selection/hover so popups stay open on 1st click)
   useEffect(() => {
     const map = mapRef.current;
     const layer = markersLayerRef.current;
@@ -109,8 +178,8 @@ export default function LeafletMap({
     for (const gym of gyms) {
       if (!Number.isFinite(gym.lat) || !Number.isFinite(gym.lng)) continue;
 
-      const isActive = gym.id === selectedGymId || gym.id === hoveredGymId;
-      const priceText = escapeHtml(formatShortPrice(gym.startingPrice, gym.priceUnit));
+      const rawPrice = formatShortPrice(gym.startingPrice, gym.priceUnit);
+      const priceText = escapeHtml(rawPrice);
       const gymName = escapeHtml(pickLocalized(gym.name));
       const imgUrl = escapeHtml(
         gym.thumbnailUrl || gym.coverImageUrl || '/images/gyms/gym-1-thumb.jpg'
@@ -119,44 +188,12 @@ export default function LeafletMap({
       const ratingLabel = gym.ratingAvg > 0 ? gym.ratingAvg.toFixed(1) : 'New';
       const detailText = escapeHtml(t.discovery.viewDetails);
       const badge24 = gym.is24Hours
-        ? `<span style="position:absolute;top:6px;left:6px;background:#DC2626;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;letter-spacing:.03em;">24/7</span>`
+        ? `<span style="position:absolute;top:10px;left:10px;background:#DC2626;color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.03em;box-shadow:0 2px 6px rgba(0,0,0,0.2);">24/7</span>`
         : '';
 
-      const bg = isActive ? '#DC2626' : '#0A0A0A';
-      const scale = isActive ? 'scale(1.12)' : 'scale(1)';
-      const border = isActive ? '2px solid #FFFFFF' : '1.5px solid #FFFFFF';
-      const shadow = isActive
-        ? '0 10px 25px rgba(220,38,38,0.45)'
-        : '0 4px 12px rgba(10,10,10,0.28)';
-
-      const icon = L.divIcon({
-        className: 'nf-map-pin',
-        html: `<div style="
-          display:inline-flex;
-          align-items:center;
-          justify-content:center;
-          padding:5px 10px;
-          border-radius:999px;
-          background:${bg};
-          color:#FFFFFF;
-          font-size:12px;
-          font-weight:800;
-          line-height:1;
-          white-space:nowrap;
-          border:${border};
-          box-shadow:${shadow};
-          transform:${scale};
-          transition:transform 140ms ease, background-color 140ms ease;
-          cursor:pointer;
-        ">${priceText}</div>`,
-        iconSize: [72, 28],
-        iconAnchor: [36, 14],
-        popupAnchor: [0, -16],
-      });
-
       const marker = L.marker([gym.lat, gym.lng], {
-        icon,
-        zIndexOffset: isActive ? 1000 : 0,
+        icon: buildPricePinIcon(rawPrice, false),
+        zIndexOffset: 0,
       });
 
       const popupHtml = `
@@ -187,7 +224,7 @@ export default function LeafletMap({
       });
 
       marker.on('click', () => {
-        onSelectGym?.(gym);
+        onSelectGymRef.current?.(gym);
       });
 
       marker.addTo(layer);
@@ -195,10 +232,15 @@ export default function LeafletMap({
       bounds.push([gym.lat, gym.lng]);
     }
 
-    if (singleMode && bounds.length === 1) {
+    latestBoundsRef.current = bounds;
+
+    const elSize = map.getSize();
+    const isVisible = elSize.x > 0 && elSize.y > 0;
+
+    if (singleMode && bounds.length === 1 && isVisible) {
       map.setView(bounds[0], 15, { animate: false });
       hasFitOnceRef.current = true;
-    } else if (!hasFitOnceRef.current && bounds.length > 0) {
+    } else if (!hasFitOnceRef.current && bounds.length > 0 && isVisible) {
       if (bounds.length === 1) {
         map.setView(bounds[0], 14, { animate: false });
       } else {
@@ -206,7 +248,18 @@ export default function LeafletMap({
       }
       hasFitOnceRef.current = true;
     }
-  }, [gyms, selectedGymId, hoveredGymId, onSelectGym, pickLocalized, singleMode, t.discovery.viewDetails]);
+  }, [gyms, pickLocalized, singleMode, t.discovery.viewDetails]);
+
+  // Update active/hover icon styling in place without clearing layers or closing popups
+  useEffect(() => {
+    for (const gym of gyms) {
+      const marker = markersByIdRef.current.get(gym.id);
+      if (!marker) continue;
+      const isActive = gym.id === selectedGymId || gym.id === hoveredGymId;
+      marker.setIcon(buildPricePinIcon(formatShortPrice(gym.startingPrice, gym.priceUnit), isActive));
+      marker.setZIndexOffset(isActive ? 1000 : 0);
+    }
+  }, [selectedGymId, hoveredGymId, gyms]);
 
   // Pan subtly when selected gym changes
   useEffect(() => {

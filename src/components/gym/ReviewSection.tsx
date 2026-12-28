@@ -30,7 +30,8 @@ export function ReviewSection({
   onRatingUpdated,
 }: ReviewSectionProps) {
   const { data: session, status } = useSession();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const dateLocale = lang === 'th' ? 'th-TH' : lang === 'cn' ? 'zh-CN' : 'en-US';
 
   const [reviews, setReviews] = useState<ReviewDTO[]>([]);
   const [breakdown, setBreakdown] = useState<RatingBreakdown>(initialBreakdown ?? EMPTY_BREAKDOWN);
@@ -308,7 +309,11 @@ export function ReviewSection({
                       <div className="flex items-center gap-2">
                         <RatingStars rating={rev.rating} size="xs" />
                         <span className="text-[11px] font-medium text-neutral-400">
-                          {new Date(rev.createdAt).toLocaleDateString()}
+                          {new Date(rev.createdAt).toLocaleDateString(dateLocale, {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric',
+                          })}
                         </span>
                       </div>
                     </div>

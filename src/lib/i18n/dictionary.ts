@@ -33,6 +33,26 @@ export interface Dictionary {
     statsDistricts: string;
     statsVerified: string;
     statsOpen24: string;
+    chipUnder1000: string;
+    chipSalaya: string;
+    statsFreeTrial: string;
+    exploreByDistrict: string;
+    gymCountLabel: string;
+    guestFriendlyBooking: string;
+    howItWorks: string;
+    step1Title: string;
+    step1Body: string;
+    step2Title: string;
+    step2Body: string;
+    step3Title: string;
+    step3Body: string;
+    gymPartners: string;
+    partnerHeadline: string;
+    partnerSub: string;
+    partnerCta: string;
+  };
+  footer: {
+    platform: string;
   };
   discovery: {
     featuredTitle: string;
@@ -311,6 +331,26 @@ export const dictionaries: Record<Locale, Dictionary> = {
       statsDistricts: 'Districts',
       statsVerified: 'Verified Clubs',
       statsOpen24: '24/7 Open',
+      chipUnder1000: 'Under ฿1,000',
+      chipSalaya: 'Salaya',
+      statsFreeTrial: 'Free Trial Pass',
+      exploreByDistrict: 'Explore by District',
+      gymCountLabel: '{count}+ Gyms',
+      guestFriendlyBooking: 'Guest-Friendly Booking',
+      howItWorks: 'How It Works',
+      step1Title: 'Discover & Compare',
+      step1Body: 'Filter gyms on our live Nakhon Pathom map by price, 24/7 access, amenities, and distance.',
+      step2Title: 'Reserve Without an Account',
+      step2Body: 'Pick your preferred plan, date, and time slot in seconds. Guests and members welcome.',
+      step3Title: 'Flash Your QR Pass',
+      step3Body: 'Show your instant NF-XXXXXX ticket at the front desk to check in and start training.',
+      gymPartners: 'Gym Partners',
+      partnerHeadline: 'Own a gym in Nakhon Pathom?',
+      partnerSub: 'List your facility, receive verified trial bookings, and scan visitor QR passes directly from the Partner Portal.',
+      partnerCta: 'Partner With Us',
+    },
+    footer: {
+      platform: 'Platform',
     },
     discovery: {
       featuredTitle: 'Featured Clubs',
@@ -587,6 +627,26 @@ export const dictionaries: Record<Locale, Dictionary> = {
       statsDistricts: 'อำเภอ/โซน',
       statsVerified: 'ยืนยันตัวตนแล้ว',
       statsOpen24: 'เปิด 24 ชม.',
+      chipUnder1000: 'ไม่เกิน ฿1,000',
+      chipSalaya: 'ศาลายา',
+      statsFreeTrial: 'ทดลองเล่นฟรี',
+      exploreByDistrict: 'สำรวจตามพื้นที่',
+      gymCountLabel: '{count}+ แห่ง',
+      guestFriendlyBooking: 'จองง่ายไม่ต้องสมัครสมาชิก',
+      howItWorks: 'ขั้นตอนการใช้งาน',
+      step1Title: 'ค้นหาและเปรียบเทียบ',
+      step1Body: 'กรองฟิตเนสบนแผนที่นครปฐมตามราคา เปิด 24 ชม. สิ่งอำนวยความสะดวก และระยะทางใกล้ฉัน',
+      step2Title: 'จองได้ทันทีไม่ต้องล็อกอิน',
+      step2Body: 'เลือกแพ็กเกจ วันที่ และช่วงเวลาที่สะดวกได้ในไม่กี่วินาที ทั้งผู้ใช้ทั่วไปและสมาชิก',
+      step3Title: 'โชว์ QR Pass หน้ายิม',
+      step3Body: 'แสดงรหัส NF-XXXXXX หรือ QR Code ที่เคาน์เตอร์เพื่อเช็กอินและเริ่มออกกำลังกายได้เลย',
+      gymPartners: 'สำหรับเจ้าของฟิตเนส',
+      partnerHeadline: 'เป็นเจ้าของฟิตเนสในนครปฐม?',
+      partnerSub: 'ลงข้อมูลสาขา รับรายชื่อลูกค้าที่จองทดลองเล่น และสแกน QR Pass เช็กอินได้ทันทีผ่าน Partner Portal',
+      partnerCta: 'เข้าร่วมเป็นพาร์ทเนอร์',
+    },
+    footer: {
+      platform: 'แพลตฟอร์ม',
     },
     discovery: {
       featuredTitle: 'ยิมแนะนำ',
@@ -862,6 +922,26 @@ export const dictionaries: Record<Locale, Dictionary> = {
       statsDistricts: '覆盖区域',
       statsVerified: '认证场馆',
       statsOpen24: '24小时营业',
+      chipUnder1000: '1,000泰铢以下',
+      chipSalaya: '萨拉亚',
+      statsFreeTrial: '免费体验券',
+      exploreByDistrict: '按区域探索',
+      gymCountLabel: '{count}+ 家',
+      guestFriendlyBooking: '免注册快捷预约',
+      howItWorks: '使用流程',
+      step1Title: '发现与对比',
+      step1Body: '在佛统府实时地图上按价格、24小时营业、设施与距离筛选健身房。',
+      step2Title: '免账号快速预约',
+      step2Body: '几秒内选择套餐、日期和时段，访客与会员均可预约。',
+      step3Title: '出示 QR 通行证',
+      step3Body: '到前台出示 NF-XXXXXX 预约码或二维码即可签到开练。',
+      gymPartners: '场馆合作',
+      partnerHeadline: '在佛统府经营健身房？',
+      partnerSub: '上线场馆信息、接收真实体验预约，并通过商家中心扫码签到核销。',
+      partnerCta: '成为合作商家',
+    },
+    footer: {
+      platform: '平台',
     },
     discovery: {
       featuredTitle: '精选场馆',

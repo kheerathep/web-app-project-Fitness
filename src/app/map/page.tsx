@@ -8,6 +8,7 @@ import { List, Map as MapIcon, RotateCcw } from 'lucide-react';
 import type { AmenityKey, GymDTO, PriceUnit } from '@/types/domain';
 import type { GymSortOption } from '@/types/api';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useCompare } from '@/contexts/CompareContext';
 import { GymCard, GymCardSkeleton } from '@/components/gym/GymCard';
 import { GymFilters, type GymFilterState } from '@/components/gym/GymFilters';
 import { BookingModal } from '@/components/gym/BookingModal';
@@ -69,6 +70,7 @@ function MapDiscoveryContent() {
   const router = useRouter();
   const { status: authStatus } = useSession();
   const { t } = useLanguage();
+  const { ids: compareIds } = useCompare();
 
   const [filters, setFilters] = useState<GymFilterState>(() =>
     parseInitialFilters(new URLSearchParams(searchParams.toString()))
@@ -357,7 +359,11 @@ function MapDiscoveryContent() {
       </div>
 
       {/* Mobile Floating List / Map Toggle Pill */}
-      <div className="fixed bottom-20 left-1/2 z-30 -translate-x-1/2 lg:hidden">
+      <div
+        className={`fixed left-1/2 z-30 -translate-x-1/2 lg:hidden ${
+          compareIds.length > 0 ? 'bottom-24' : 'bottom-6'
+        }`}
+      >
         <button
           type="button"
           onClick={() => setMobileView((prev) => (prev === 'list' ? 'map' : 'list'))}

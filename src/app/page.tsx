@@ -25,27 +25,27 @@ const FEATURED_DISTRICTS = [
   {
     value: 'Mueang Nakhon Pathom',
     image: '/images/gyms/gym-1-thumb.jpg',
-    fallbackCount: '8+ Gyms',
+    count: '8',
   },
   {
     value: 'Salaya',
     image: '/images/gyms/gym-2-thumb.jpg',
-    fallbackCount: '3+ Gyms',
+    count: '3',
   },
   {
     value: 'Sam Phran',
     image: '/images/gyms/gym-3-thumb.jpg',
-    fallbackCount: '2+ Gyms',
+    count: '2',
   },
   {
     value: 'Nakhon Chai Si',
     image: '/images/gyms/gym-4-thumb.jpg',
-    fallbackCount: '1+ Gym',
+    count: '1',
   },
   {
     value: 'Don Tum',
     image: '/images/gyms/gym-5-thumb.jpg',
-    fallbackCount: '1+ Gym',
+    count: '1',
   },
 ];
 
@@ -183,14 +183,14 @@ export default function HomePage() {
                 href="/map?maxPrice=1000"
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:border-red-500 hover:bg-red-600"
               >
-                Under ฿1,000
+                {t.hero.chipUnder1000}
               </Link>
               <Link
                 href="/map?district=Salaya"
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:border-red-500 hover:bg-red-600"
               >
                 <MapPin className="h-3.5 w-3.5" />
-                Salaya
+                {t.hero.chipSalaya}
               </Link>
               <Link
                 href="/map?nearMe=true"
@@ -236,7 +236,7 @@ export default function HomePage() {
               QR <span className="text-red-600">Pass</span>
             </p>
             <p className="mt-1 text-xs font-bold uppercase tracking-wider text-neutral-500">
-              Free Trial Pass
+              {t.hero.statsFreeTrial}
             </p>
           </div>
         </div>
@@ -300,7 +300,7 @@ export default function HomePage() {
                 {t.discovery.district}
               </p>
               <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-neutral-950 sm:text-3xl">
-                Explore by District
+                {t.hero.exploreByDistrict}
               </h2>
             </div>
           </div>
@@ -318,13 +318,12 @@ export default function HomePage() {
                   <img
                     src={item.image}
                     alt={label}
-                    loading="lazy"
                     className="h-full w-full object-cover opacity-75 transition-transform duration-500 group-hover:scale-110 group-hover:opacity-90"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-red-400">
-                      {item.fallbackCount}
+                      {t.hero.gymCountLabel.replace('{count}', item.count)}
                     </p>
                     <h3 className="mt-0.5 text-base font-extrabold leading-snug">{label}</h3>
                   </div>
@@ -339,10 +338,10 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-widest text-red-600">
-            Guest-Friendly Booking
+            {t.hero.guestFriendlyBooking}
           </p>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-neutral-950 sm:text-3xl">
-            How It Works
+            {t.hero.howItWorks}
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-neutral-600">
             {t.booking.modalSubtitle}
@@ -354,20 +353,20 @@ export default function HomePage() {
             {
               step: '01',
               icon: <Search className="h-5 w-5" />,
-              title: 'Discover & Compare',
-              body: 'Filter gyms on our live Nakhon Pathom map by price, 24/7 access, amenities, and distance.',
+              title: t.hero.step1Title,
+              body: t.hero.step1Body,
             },
             {
               step: '02',
               icon: <Ticket className="h-5 w-5" />,
-              title: 'Reserve Without an Account',
-              body: 'Pick your preferred plan, date, and time slot in seconds. Guests and members welcome.',
+              title: t.hero.step2Title,
+              body: t.hero.step2Body,
             },
             {
               step: '03',
               icon: <QrCode className="h-5 w-5" />,
-              title: 'Flash Your QR Pass',
-              body: 'Show your instant NF-XXXXXX ticket at the front desk to check in and start training.',
+              title: t.hero.step3Title,
+              body: t.hero.step3Body,
             },
           ].map((item) => (
             <div
@@ -396,14 +395,13 @@ export default function HomePage() {
             <div className="max-w-xl">
               <span className="inline-flex items-center gap-2 rounded-full bg-red-600/20 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-red-400">
                 <Building2 className="h-3.5 w-3.5" />
-                Gym Partners
+                {t.hero.gymPartners}
               </span>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Own a gym in Nakhon Pathom?
+                {t.hero.partnerHeadline}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-neutral-300 sm:text-base">
-                List your facility, receive verified trial bookings, and scan visitor QR passes
-                directly from the Partner Portal.
+                {t.hero.partnerSub}
               </p>
             </div>
 
@@ -412,7 +410,7 @@ export default function HomePage() {
                 href="/register?role=GYM_OWNER"
                 className="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-extrabold text-white transition-colors hover:bg-red-700"
               >
-                Partner With Us
+                {t.hero.partnerCta}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link

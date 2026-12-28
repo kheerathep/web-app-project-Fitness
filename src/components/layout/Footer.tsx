@@ -57,7 +57,7 @@ export function Footer() {
 
           <div>
             <h3 className="text-xs font-bold uppercase tracking-widest text-white">
-              Platform
+              {t.footer.platform}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>

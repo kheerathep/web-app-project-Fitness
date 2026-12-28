@@ -153,7 +153,7 @@ export default function ComparePage() {
         </div>
       ) : (
         <div className="mt-8 overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
-          <table className="w-full min-w-[680px] border-collapse text-left">
+          <table className="w-full min-w-[680px] table-fixed border-collapse text-left">
             <thead>
               <tr className="border-b border-neutral-200 bg-neutral-50/80">
                 <th className="w-44 p-5 align-top text-xs font-bold uppercase tracking-wider text-neutral-500">
@@ -181,7 +181,7 @@ export default function ComparePage() {
                           <img
                             src={gym.thumbnailUrl || gym.coverImageUrl}
                             alt={name}
-                            className="aspect-[16/10] w-full object-cover transition-transform duration-300 hover:scale-105"
+                            className="h-40 w-full object-cover transition-transform duration-300 hover:scale-105"
                           />
                         </Link>
                       </div>
@@ -297,9 +297,15 @@ export default function ComparePage() {
                       </span>
                     ) : (
                       <span className="text-xs font-semibold text-neutral-700">
-                        {pickLocalized(gym.openingHours?.status) ||
-                          pickLocalized(gym.openingHours?.days?.[0]?.time) ||
-                          '-'}
+                        {(() => {
+                          const firstDay = gym.openingHours?.days?.[0];
+                          const timeLabel = firstDay?.time ? pickLocalized(firstDay.time) : '';
+                          if (timeLabel) {
+                            const dayLabel = pickLocalized(firstDay.day);
+                            return dayLabel ? `${dayLabel} · ${timeLabel}` : timeLabel;
+                          }
+                          return pickLocalized(gym.openingHours?.status) || '-';
+                        })()}
                       </span>
                     )}
                   </td>

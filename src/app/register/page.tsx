@@ -14,10 +14,10 @@ function RegisterSkeleton() {
 
 export default function RegisterPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <Suspense fallback={<RegisterSkeleton />}>
         <RegisterForm />
       </Suspense>
-    </main>
+    </div>
   );
 }
