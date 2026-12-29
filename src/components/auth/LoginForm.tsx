@@ -7,28 +7,23 @@ import { getSession, signIn } from 'next-auth/react';
 import {
   AlertCircle,
   ArrowRight,
-  Building2,
   Dumbbell,
   Loader2,
   Lock,
   Mail,
-  ShieldCheck,
-  Sparkles,
-  User,
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { DEMO_ACCOUNTS_UI, getRoleHomeRoute, type DemoAccountMeta } from './demoAccounts';
 
-function RoleIcon({ role }: { role: DemoAccountMeta['role'] }) {
-  if (role === 'ADMIN') return <ShieldCheck className="h-4 w-4" />;
-  if (role === 'GYM_OWNER') return <Building2 className="h-4 w-4" />;
-  return <User className="h-4 w-4" />;
+function getRoleHomeRoute(role?: string | null): string {
+  if (role === 'ADMIN') return '/admin';
+  if (role === 'GYM_OWNER') return '/partner';
+  return '/account';
 }
 
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   const rawCallback = searchParams.get('callbackUrl');
   const safeCallback =
@@ -39,7 +34,6 @@ export function LoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [demoLoadingId, setDemoLoadingId] = useState<string | null>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(() => {
     const authErr = searchParams.get('error');
@@ -75,30 +69,6 @@ export function LoginForm() {
     }
   }
 
-  async function handleDemoLogin(account: DemoAccountMeta) {
-    setError(null);
-    setDemoLoadingId(account.id);
-    try {
-      const res = await signIn('credentials', {
-        email: account.email,
-        password: account.password,
-        redirect: false,
-      });
-
-      if (!res || res.error) {
-        setError(t.auth.invalidCredentials);
-        setDemoLoadingId(null);
-        return;
-      }
-
-      router.push(account.redirectTo);
-      router.refresh();
-    } catch {
-      setError(t.common.error);
-      setDemoLoadingId(null);
-    }
-  }
-
   async function handleGoogleLogin() {
     setError(null);
     setGoogleLoading(true);
@@ -110,12 +80,10 @@ export function LoginForm() {
     }
   }
 
-  const busy = loading || googleLoading || demoLoadingId !== null;
+  const busy = loading || googleLoading;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      {/* Main Form Card */}
-      <div className="rounded-3xl border border-neutral-200 bg-white p-7 shadow-sm sm:p-10 lg:col-span-7">
+    <div className="mx-auto max-w-lg rounded-3xl border border-neutral-200 bg-white p-7 shadow-sm sm:p-10">
         <div className="mb-8 flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-950 text-white">
             <Dumbbell className="h-5 w-5" />
@@ -260,85 +228,6 @@ export function LoginForm() {
             {t.auth.createAccount}
           </Link>
         </p>
-      </div>
-
-      {/* Quick Demo Access Column */}
-      <aside className="rounded-3xl border border-neutral-900 bg-neutral-950 p-7 text-white shadow-xl sm:p-8 lg:col-span-5">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-red-600/20 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-red-400">
-          <Sparkles className="h-3.5 w-3.5" />
-          1-Click Sandbox
-        </div>
-        <h2 className="mt-4 text-xl font-extrabold tracking-tight text-white">
-          {t.auth.quickDemoTitle}
-        </h2>
-        <p className="mt-2 text-xs leading-relaxed text-neutral-400">
-          {t.auth.quickDemoSubtitle}
-        </p>
-
-        <div className="mt-6 space-y-3">
-          {DEMO_ACCOUNTS_UI.map((account) => {
-            const isThisLoading = demoLoadingId === account.id;
-            return (
-              <button
-                key={account.id}
-                type="button"
-                onClick={() => handleDemoLogin(account)}
-                disabled={busy}
-                className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-neutral-800 bg-neutral-900/90 p-4 text-left transition-all hover:border-red-500 hover:bg-neutral-900 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <div className="flex items-start gap-3">
-                  <span
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                      account.role === 'ADMIN'
-                        ? 'bg-red-600 text-white'
-                        : 'bg-neutral-800 text-neutral-100 group-hover:bg-white group-hover:text-neutral-950'
-                    } transition-colors`}
-                  >
-                    <RoleIcon role={account.role} />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-white">
-                        {account.label[lang]}
-                      </span>
-                      <span className="rounded bg-neutral-800 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-neutral-300">
-                        {account.role}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-neutral-400">
-                      {account.description[lang]}
-                    </p>
-                    <p className="mt-1 truncate font-mono text-[11px] text-neutral-500">
-                      {account.email}
-                    </p>
-                  </div>
-                </div>
-                <div className="shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-red-500">
-                  {isThisLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-red-500" />
-                  ) : (
-                    <ArrowRight className="h-4 w-4" />
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4 text-xs text-neutral-400">
-          <p className="font-semibold text-neutral-200">Want to list your gym?</p>
-          <p className="mt-1 leading-relaxed">
-            Register a free Gym Partner account to submit listings, track trial leads, and check in visitors via QR pass.
-          </p>
-          <Link
-            href="/register?role=GYM_OWNER"
-            className="mt-2.5 inline-flex items-center gap-1 font-bold text-red-400 hover:text-red-300"
-          >
-            Register as Gym Partner
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-      </aside>
     </div>
   );
 }

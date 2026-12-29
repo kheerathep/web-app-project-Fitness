@@ -8,10 +8,7 @@ export const metadata = {
 
 function LoginSkeleton() {
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
-      <div className="h-[520px] animate-pulse rounded-3xl border border-neutral-200 bg-white lg:col-span-7" />
-      <div className="h-[460px] animate-pulse rounded-3xl bg-neutral-900/10 lg:col-span-5" />
-    </div>
+    <div className="mx-auto h-[520px] max-w-lg animate-pulse rounded-3xl border border-neutral-200 bg-white" />
   );
 }
 

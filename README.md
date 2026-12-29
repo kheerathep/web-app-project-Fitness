@@ -6,7 +6,7 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-7%20%2B%20Mongoose-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Auth.js v5](https://img.shields.io/badge/Auth.js-v5%20RBAC-6C47FF)](https://authjs.dev/)
 
-> **Live Demo:** _Coming soon — deploy directly to Vercel + MongoDB Atlas using the guide below._
+> **Live Demo:** [https://web-app-project-fitness.vercel.app/](https://web-app-project-fitness.vercel.app/)
 
 NakhonFit v2 re-architects a static student gym-listing project into a **production-oriented, full-stack fitness discovery and operations platform** for Nakhon Pathom, Thailand. It features multi-language support (**EN / TH / CN**), geospatial **2dsphere** gym search, interactive **Leaflet** maps, side-by-side gym comparison, QR-backed trial pass booking, a **Partner Portal** for gym owners, an **Admin Moderation & Analytics Console**, and interactive **OpenAPI** documentation.
 
